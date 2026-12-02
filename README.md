@@ -8,17 +8,20 @@ Fast, dark-mode tournament bracket & scrimmage tracker for streamers, Discord co
 
 https://kappapp.com — served from this repo via GitHub Pages (see `CNAME`).
 
-## Features (MVP)
+## Features (v2)
 
-- **4-team or 8-team single-elimination brackets** — Quarters → Semis → Final
+- **4-team or 8-team single-elimination brackets** — Quarters → Semis → Final, with proper seeding (1v8, 4v5, 2v7, 3v6)
 - **Click to advance** — click any team card to move them to the next round; the Champion box appears when the final ends
+- **Correct a mistake** — Undo, or Clear a single match; changing a winner cleanly resets every round that depended on it
 - **LIVE MATCH badge** — toggle LIVE on the active matchup (only one at a time, so it's clear on stream)
-- **Discord User ID (optional)** — add a 17–19 digit ID per team to link the captain (`discord.com/users/<id>`). No Discord API key needed.
-- **OBS Overlay Mode** — hides all controls and makes the background transparent for streaming. Add as a browser source in OBS.
+- **Live stats** — teams, matches played, live match, teams remaining, and a progress bar
+- **Shareable links** — the whole bracket (teams, results, LIVE match) is encoded in the URL hash; Copy share link, or Copy results as text
+- **Discord User ID (optional)** — validated 17–19 digit ID per team to link the captain (`discord.com/users/<id>`). No Discord API key needed.
+- **OBS Overlay Mode** — hides all controls and makes the background transparent for streaming. Add as a browser source in OBS, or open with `?obs=1`.
 - **Kapp Pro preview modal** — coming-soon feature list + notify-me email
 - **Feedback modal** — Report Bug / Request Feature opens an email to the Kapp Team, pre-tagged `[Kapp - Bug]` / `[Kapp - Feature]`
 - **Powered by Kapp • kappapp.com** footer watermark
-- **Autosave** — the bracket persists in `localStorage` in the browser
+- **Autosave** — the bracket persists in `localStorage` in the browser; a shared link restores it on any device
 
 ## File structure
 

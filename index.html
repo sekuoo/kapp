@@ -3,121 +3,219 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kapp — Tournament Brackets for Streamers</title>
-  <meta name="description" content="Kapp is a fast, dark-mode tournament bracket and scrimmage tracker for streamers, Discord communities, and competitive players. No signup required." />
+  <title>Kapp — Tournament Brackets for Streamers &amp; Discord</title>
+  <meta name="description" content="Kapp is a fast, dark-mode tournament bracket and scrimmage tracker for streamers, Discord communities, and competitive players. No signup. Create a 4- or 8-team bracket in 30 seconds." />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta property="og:title" content="Kapp — Tournament Brackets for Streamers" />
+  <meta property="og:description" content="Create a 4- or 8-team single-elimination bracket in 30 seconds. No signup. OBS-ready." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c5cff'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='900' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#setupPanel">Skip to bracket setup</a>
+
   <header class="navbar" id="navbar">
     <a class="brand" href="#" aria-label="Kapp home">
-      <span class="logo" aria-hidden="true">K</span>
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M6 4v16M6 12l10-8M7 13l9 7" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
       <span class="brand-name">Kapp</span>
-      <span class="brand-tag">BRACKETS</span>
+      <span class="brand-tag">TOURNAMENTS</span>
     </a>
-
     <nav class="nav-actions" aria-label="Main actions">
-      <button class="btn btn-primary" id="newTournamentBtn" type="button">+ New Tournament</button>
-      <button class="btn btn-ghost" id="proBtn" type="button">Kapp Pro</button>
+      <a class="nav-link" href="#how">How it works</a>
+      <a class="nav-link" href="#features">Features</a>
+      <button class="btn btn-ghost" id="proBtn" type="button">Kapp Pro <span class="pro-dot" aria-hidden="true">New</span></button>
       <label class="obs-toggle" title="Hide controls and make the background transparent for OBS">
         <input type="checkbox" id="obsToggle" />
         <span class="obs-switch" aria-hidden="true"></span>
-        OBS Overlay Mode
+        <span>OBS Overlay</span>
       </label>
+      <button class="btn btn-primary" id="newTournamentBtn" type="button">+ New Tournament</button>
     </nav>
   </header>
 
   <main class="app">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Live brackets for streamers &amp; Discord</p>
+        <h1 id="heroTitle">Run a tournament<br />in <span class="grad">30 seconds.</span></h1>
+        <p class="hero-sub">No signup. No download. No spreadsheet. Type your teams, click the winner, and your bracket is ready for chat, Discord, and OBS.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-large" href="#setupPanel">Create a bracket — free</a>
+          <button class="btn btn-ghost btn-large" id="demoHeroBtn" type="button">Try the demo bracket</button>
+        </div>
+        <ul class="hero-points">
+          <li>✓ 4- or 8-team single elimination</li>
+          <li>✓ LIVE badge for the match on stream</li>
+          <li>✓ Shareable link — anyone can view it</li>
+        </ul>
+      </div>
+      <aside class="hero-card" aria-label="Example bracket status">
+        <div class="hero-card-head">
+          <span class="hero-card-title">Friday Night Scrims</span>
+          <span class="pill pill-live">● LIVE</span>
+        </div>
+        <div class="hero-match">
+          <div class="hero-team"><span class="avatar" style="--av:#7c5cff">V</span><span>Vanguard</span><strong>2</strong></div>
+          <div class="hero-team is-winner"><span class="avatar" style="--av:#00e5a0">N</span><span>Night Owls</span><strong>3</strong></div>
+        </div>
+        <p class="hero-card-note">Night Owls advance to the Final. Click a team in your bracket to do the same.</p>
+        <div class="hero-stats">
+          <div><strong>8</strong><span>teams</span></div>
+          <div><strong>7</strong><span>matches</span></div>
+          <div><strong>1</strong><span>champion</span></div>
+        </div>
+      </aside>
+    </section>
+
     <!-- Setup -->
     <section class="panel setup-panel" id="setupPanel" aria-labelledby="setupTitle">
       <div class="setup-head">
         <div>
-          <h1 id="setupTitle">Build your bracket in 30 seconds.</h1>
-          <p class="muted">No signup. No download. Made for stream chat, Discord, and scrims.</p>
+          <p class="step">Step 1 of 2 — Set it up</p>
+          <h2 id="setupTitle">Name it. Add your teams.</h2>
+          <p class="muted">Seeds are set automatically: 1 vs 8, 4 vs 5, 2 vs 7, 3 vs 6. Shuffle if you want it random.</p>
         </div>
         <span class="pill">Single elimination &bull; 4 or 8 teams</span>
       </div>
 
-      <form id="setupForm">
+      <form id="setupForm" novalidate>
         <div class="field-row">
           <label class="field">
             <span>Tournament name</span>
-            <input type="text" id="tournamentName" maxlength="60" placeholder="e.g. Friday Night Scrims" value="Friday Night Scrims" />
+            <input type="text" id="tournamentName" maxlength="60" placeholder="e.g. Friday Night Scrims" value="Friday Night Scrims" autocomplete="off" />
           </label>
           <label class="field">
             <span>Bracket size</span>
             <select id="bracketSize">
-              <option value="4">4 teams — Semis + Final</option>
-              <option value="8" selected>8 teams — Quarters + Semis + Final</option>
+              <option value="4">4 teams — Semifinals + Final</option>
+              <option value="8" selected>8 teams — Quarterfinals + Semifinals + Final</option>
             </select>
+          </label>
+          <label class="field">
+            <span>Game <span class="optional">(optional)</span></span>
+            <input type="text" id="gameName" maxlength="40" placeholder="e.g. Valorant, Rocket League" autocomplete="off" />
           </label>
         </div>
 
         <div class="teams-grid" id="teamsGrid" aria-label="Team names"></div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
 
         <p class="hint">
-          Tip: click a team card in the bracket to advance them. Toggle <strong>LIVE</strong> on the
-          match currently being played. Discord IDs are optional — add one to link a team's captain.
+          Discord User IDs are optional — paste a 17–19 digit ID to link a team's captain.
+          Find it in Discord with Developer Mode on, then right-click a user → Copy User ID.
         </p>
 
         <div class="setup-actions">
-          <button class="btn btn-primary btn-large" type="submit">Create bracket</button>
+          <button class="btn btn-primary btn-large" type="submit">Create bracket →</button>
           <button class="btn btn-ghost" id="loadDemoBtn" type="button">Load demo teams</button>
-          <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+          <button class="btn btn-ghost" id="clearTeamsBtn" type="button">Clear teams</button>
         </div>
       </form>
     </section>
 
     <!-- Bracket -->
-    <section class="bracket-section" id="bracketSection" hidden>
+    <section class="bracket-section" id="bracketSection" hidden aria-labelledby="activeTournamentName">
       <div class="bracket-head">
         <div>
+          <p class="step">Step 2 of 2 — Play it out</p>
           <h2 id="activeTournamentName">Tournament</h2>
           <p class="muted" id="bracketStatus">Click a team to advance them to the next round.</p>
         </div>
         <div class="bracket-tools">
+          <button class="btn btn-ghost btn-small" id="shareBtn" type="button">Copy share link</button>
+          <button class="btn btn-ghost btn-small" id="copyResultsBtn" type="button">Copy results</button>
+          <button class="btn btn-ghost btn-small" id="undoBtn" type="button" disabled>Undo</button>
           <button class="btn btn-ghost btn-small" id="editTeamsBtn" type="button">Edit teams</button>
           <button class="btn btn-ghost btn-small" id="shuffleBtn" type="button">Shuffle seeds</button>
+          <button class="btn btn-danger btn-small" id="resetBtn" type="button">Reset</button>
         </div>
       </div>
 
-      <div class="bracket" id="bracket" aria-label="Tournament bracket"></div>
+      <div class="stats-strip" id="statsStrip" aria-label="Bracket progress">
+        <div class="stat"><strong id="statTeams">0</strong><span>teams</span></div>
+        <div class="stat"><strong id="statPlayed">0 / 0</strong><span>matches played</span></div>
+        <div class="stat"><strong id="statLive">—</strong><span>live match</span></div>
+        <div class="stat"><strong id="statLeft">0</strong><span>still in it</span></div>
+        <div class="progress-wrap" aria-label="Tournament progress">
+          <div class="progress-bar"><span id="progressFill" style="width:0%"></span></div>
+          <span id="progressLabel">0% complete</span>
+        </div>
+      </div>
+
+      <div class="bracket-scroll">
+        <div class="bracket" id="bracket" aria-label="Tournament bracket"></div>
+      </div>
+      <p class="bracket-legend"><span class="legend-dot legend-live"></span> LIVE &nbsp;·&nbsp; Click a team card to advance them &nbsp;·&nbsp; Click “Clear” on a match to undo that result</p>
 
       <div class="champion" id="championBox" hidden>
-        <div class="champion-crown" aria-hidden="true">👑</div>
-        <p class="champion-label">CHAMPION</p>
+        <div class="champion-crown" aria-hidden="true">🏆</div>
+        <p class="champion-label">Champion</p>
         <h3 id="championName">—</h3>
         <p class="muted" id="championDetail"></p>
-        <button class="btn btn-primary" id="newChampionBtn" type="button">Start a new tournament</button>
+        <div class="champion-actions">
+          <button class="btn btn-primary" id="shareChampionBtn" type="button">Share the result</button>
+          <button class="btn btn-ghost" id="newChampionBtn" type="button">Start a new tournament</button>
+        </div>
       </div>
     </section>
 
-    <!-- How it works / value props -->
-    <section class="features" id="features">
+    <!-- How it works -->
+    <section class="how" id="how" aria-labelledby="howTitle">
+      <h2 id="howTitle">How it works</h2>
+      <ol class="how-steps">
+        <li><strong>1. Create</strong><span>Add 4 or 8 teams. No account, no email, no setup.</span></li>
+        <li><strong>2. Play</strong><span>Mark the live match, click the winner after each game.</span></li>
+        <li><strong>3. Share</strong><span>Copy the link to Discord or add it to OBS as a browser source.</span></li>
+      </ol>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features" aria-label="Features">
       <article class="feature-card">
-        <h3>⚡ Zero signup</h3>
-        <p>Open kappapp.com, type 4 or 8 team names, and you're live. Your bracket saves in this browser.</p>
+        <h3>Zero signup</h3>
+        <p>Open kappapp.com, type your teams, and you're live. Your bracket autosaves in this browser.</p>
       </article>
       <article class="feature-card">
-        <h3>🎥 OBS-ready</h3>
+        <h3>OBS-ready</h3>
         <p>Flip on OBS Overlay Mode, add it as a browser source, and your bracket is stream-ready with a transparent background.</p>
       </article>
       <article class="feature-card">
-        <h3>💬 Discord-friendly</h3>
-        <p>Add an optional Discord User ID per team to link the captain, then drop the link in your server.</p>
+        <h3>Discord-friendly</h3>
+        <p>Add an optional Discord User ID per team to link the captain, then drop the share link in your server.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Built to be corrected</h3>
+        <p>Clicked the wrong team? Undo it, or clear that match — the rounds after it reset cleanly, no broken bracket.</p>
       </article>
     </section>
   </main>
 
   <footer class="footer" id="footer">
-    <span class="watermark">Powered by Kapp &bull; kappapp.com</span>
-    <button class="btn btn-ghost btn-small" id="feedbackBtn" type="button">Report Bug / Request Feature</button>
+    <div class="footer-brand">
+      <span class="logo logo-small" aria-hidden="true">K</span>
+      <div>
+        <strong>Kapp</strong>
+        <span class="muted">Tournament brackets for streamers &amp; Discord.</span>
+      </div>
+    </div>
+    <div class="footer-right">
+      <span class="watermark">Powered by Kapp &bull; kappapp.com</span>
+      <button class="btn btn-ghost btn-small" id="feedbackBtn" type="button">Report Bug / Request Feature</button>
+    </div>
   </footer>
 
   <!-- Kapp Pro modal -->
   <div class="modal-backdrop" id="proModal" hidden role="dialog" aria-modal="true" aria-labelledby="proTitle">
     <div class="modal">
       <button class="modal-close" data-close="proModal" type="button" aria-label="Close">×</button>
-      <p class="pro-eyebrow">KAPP PRO — COMING SOON</p>
+      <p class="pro-eyebrow">Kapp Pro — coming soon</p>
       <h2 id="proTitle">Built for serious brackets.</h2>
       <p class="muted">The free bracket above stays free. Pro is for streamers and communities who run tournaments every week.</p>
       <ul class="pro-list">
@@ -131,7 +229,7 @@
         <button class="btn btn-primary" id="proNotifyBtn" type="button">Notify me at launch</button>
         <button class="btn btn-ghost" data-close="proModal" type="button">Keep using free</button>
       </div>
-      <p class="modal-note" id="proNote" hidden>Thanks — we'll email you from the Kapp Team when Pro opens. 💜</p>
+      <p class="modal-note" id="proNote" hidden>Thanks — we'll email you from the Kapp Team when Pro opens.</p>
     </div>
   </div>
 
@@ -140,15 +238,15 @@
     <div class="modal">
       <button class="modal-close" data-close="feedbackModal" type="button" aria-label="Close">×</button>
       <h2 id="feedbackTitle">Report a bug / request a feature</h2>
-      <p class="muted">This opens your email to the Kapp Team. We read every report — bugs get a <strong>Kapp - Bug</strong> label, ideas get <strong>Kapp - Feature</strong>.</p>
+      <p class="muted">This opens your email to the Kapp Team. Bugs get a <strong>Kapp - Bug</strong> label, ideas get <strong>Kapp - Feature</strong>.</p>
       <form id="feedbackForm">
         <label class="field">
           <span>Type</span>
           <select id="feedbackType">
-            <option value="Bug">🐞 Bug report</option>
-            <option value="Feature">✨ Feature request</option>
-            <option value="Pro">💎 Kapp Pro question</option>
-            <option value="General">💬 General feedback</option>
+            <option value="Bug">Bug report</option>
+            <option value="Feature">Feature request</option>
+            <option value="Pro">Kapp Pro question</option>
+            <option value="General">General feedback</option>
           </select>
         </label>
         <label class="field">
@@ -156,7 +254,7 @@
           <textarea id="feedbackBody" rows="5" required placeholder="e.g. The LIVE badge disappeared after I refreshed… / Please add double elimination…"></textarea>
         </label>
         <label class="field">
-          <span>Your name or Discord (optional)</span>
+          <span>Your name or Discord <span class="optional">(optional)</span></span>
           <input type="text" id="feedbackName" maxlength="80" placeholder="e.g. Sekuoo on Discord" />
         </label>
         <div class="modal-actions">

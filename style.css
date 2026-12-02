@@ -30,6 +30,8 @@
 }
 
 * { box-sizing: border-box; }
+/* Safety: nothing marked hidden may ever show, even if another rule sets display. */
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -230,6 +232,7 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -.02em; line-height: 1
 
 /* ---------- Modals / toast ---------- */
 .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(4, 6, 10, .74); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 18px; }
+.modal-backdrop[hidden] { display: none; }
 .modal { position: relative; width: min(560px, 100%); background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; box-shadow: var(--shadow); max-height: 90vh; overflow-y: auto; }
 .modal h2 { margin: 0 0 8px; font-size: 1.5rem; }
 .modal p { line-height: 1.6; color: var(--muted); }
